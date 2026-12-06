@@ -30,6 +30,8 @@ Plotto never reads your mail. When you ask Claude to look for bookings, Claude s
 
 The plugin runs no code on your computer and contains only skills and the connector address.
 
+The full privacy policy, including how to delete your account, is at https://api.getplotto.app/privacy.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
