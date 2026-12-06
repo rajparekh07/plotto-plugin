@@ -8,7 +8,7 @@
     "url": "https://getplotto.app"
   },
   "homepage": "https://getplotto.app",
-  "privacyPolicyUrl": "https://api.getplotto.app/privacy",
+  "privacyPolicyUrl": "https://getplotto.app/privacy",
   "repository": "https://github.com/rajparekh07/plotto-plugin",
   "license": "Apache-2.0",
   "keywords": [

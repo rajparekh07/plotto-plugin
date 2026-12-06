@@ -32,7 +32,7 @@ The owner of a trip can share it with an invite link. Each link lets one person 
 
 The plugin runs no code on your computer and contains only skills and the connector address.
 
-The full privacy policy, including how to delete your account, is at https://api.getplotto.app/privacy.
+The full privacy policy, including how to delete your account, is at https://getplotto.app/privacy.
 
 ## License
 
