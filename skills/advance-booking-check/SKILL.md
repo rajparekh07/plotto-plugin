@@ -1,0 +1,33 @@
+---
+name: advance-booking-check
+description: For each activity in a trip saved in Plotto, decide whether it needs a ticket booked in advance, by when, and on which official platform, then set the item's ticket fields and status. Use after drafting a Plotto plan, when the user adds a sight to a Plotto trip, or asks what they still need to book for it.
+---
+
+# Advance-booking check
+
+The point is that nobody arrives at a sold-out door. For each activity, set `ticket` and `status` honestly.
+
+## For each activity decide
+
+1. **Is a ticket or reservation needed?**
+   - No: set `status: "walk_in"` and `ticket: { "required": false }`. Free entry, or tickets bought at the door without a realistic risk of selling out on that date.
+   - Yes: set `ticket: { "required": true, ... }`. Timed entry, frequent sell-outs, mandatory reservation, or the user wants a guaranteed slot.
+2. **Book-by date (`ticket.book_by`).** The latest date that still leaves a realistic choice of slots. Base it on what the official site says or what you can verify by searching; when you cannot verify, add "book as soon as you can" to the end of `notes`, keeping what is already there, and leave `book_by` empty rather than inventing a lead time.
+3. **Platform (`ticket.platform`, `ticket.url`).** Prefer the official seller. Name resellers only when the official site sends people there, and warn about marked-up resellers.
+4. **Status.** `needs_booking` when a ticket is required and the item is still `planned`. `booked` only when there is a reference (`ref`, and `ticket.ref` for the ticket). Leave items that are already `booked`, `confirmed`, `done` or `skipped` as they are.
+
+Look things up rather than relying on memory: opening days, seasonal closures and booking rules change. Say where you checked in one short phrase added to the end of `notes` (e.g. "official site, checked 6 Dec"); never replace a note the user wrote.
+
+## Output to the user
+
+List only what needs action, soonest book-by first:
+
+- **Colosseum**: book by 27 Sep on the official site, timed entry.
+- **Vatican Museums**: book now; Fridays sell out.
+
+Then save with `plotto_save_trip` per the `trip-sync` skill.
+
+## Never
+
+- Never book or pay for anything from this skill. Link out only.
+- Never claim a sight is free or walk-in without checking.

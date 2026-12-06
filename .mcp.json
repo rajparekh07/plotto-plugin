@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "plotto": {
+      "type": "http",
+      "url": "https://api.getplotto.app/mcp"
+    }
+  }
+}

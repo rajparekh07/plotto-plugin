@@ -1,0 +1,33 @@
+# Plotto
+
+Plan trips with Claude and keep them in Plotto. Claude turns a trip idea into a day-by-day plan with a stay for each night, places to visit, travel between cities and what to book ahead, then saves it to your Plotto account. The Plotto iPhone app shows the same trip on a map and a timeline, and Claude can design custom screens for it, such as a packing or shopping checklist.
+
+## Use it
+
+1. Add the plugin, then connect the Plotto connector from the plugin's Connectors tab and sign in to Plotto. Plotto is in a private beta, so new accounts need an invite code.
+2. Ask Claude to plan a trip, for example: "Plan 3 days in Rome in Plotto, staying near Termini."
+3. Ask for changes in the same way ("swap day 2 and day 3", "what do I still need to book?", "put this trip in my calendar"). Changes you make in the app, such as ticking an item as booked, are kept when Claude edits the trip.
+
+The plugin has five skills:
+
+- **plotto-planner** plans a trip and saves it, and designs custom screens.
+- **trip-sync** has the rules for reading and saving trips safely, exporting a calendar file and deleting a trip.
+- **advance-booking-check** marks the sights that need a ticket booked ahead, and by when.
+- **transport-selector** chooses how to get between cities and between stops in a day.
+- **booking-discovery** finds bookings you already made in your own mailbox, only when you ask or agree.
+
+## Data
+
+The plugin connects Claude to Plotto's server at `https://api.getplotto.app/mcp`. It sends that server the trips you plan: their title, dates, places with coordinates, stays, travel legs, booking statuses and references, notes and any custom screens. Plotto stores them in your Plotto account so you can see them in the app.
+
+You sign in to Plotto with Sign in with Apple or a passkey. Your account keeps your Apple account id and the email Apple shares (which can be a private relay address), or your passkey's public key and the name or email you gave it.
+
+When a trip changes, the server sends your iPhone a silent notification through Apple's push service. It carries only the trip's id and version number. A custom screen can show a picture from a web address Claude has seen, such as a museum's page; the app loads it directly from that site, without cookies, so that site sees an ordinary image request from your phone.
+
+Plotto never reads your mail. When you ask Claude to look for bookings, Claude searches your mailbox with the mail connector you already have in Claude, and saves only booking fields to Plotto (reference, provider, times, places, and the mail's id so it can be found again). Mail text, payment details, ID numbers and other travellers' details are never saved.
+
+The plugin runs no code on your computer and contains only skills and the connector address.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

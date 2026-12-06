@@ -1,0 +1,18 @@
+{
+  "name": "plotto",
+  "displayName": "Plotto",
+  "version": "0.1.0",
+  "description": "Plan trips with Claude and keep them in Plotto: day-by-day plans with stays, places, travel legs and what to book ahead, saved to your Plotto account and shown in the Plotto iPhone app.",
+  "author": {
+    "name": "Plotto",
+    "url": "https://getplotto.app"
+  },
+  "homepage": "https://getplotto.app",
+  "repository": "https://github.com/rajparekh07/plotto-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "travel",
+    "trip planning",
+    "itinerary"
+  ]
+}
