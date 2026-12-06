@@ -1,6 +1,6 @@
 ---
 name: plotto-planner
-description: Plan a trip and save it to Plotto. Use when the user asks to plan a trip in Plotto, says "add this to Plotto" or "save it to Plotto", or wants to change a trip already in Plotto (destinations, dates, days, stays, things to do). Produces a Trip JSON and saves it with plotto_save_trip.
+description: Plan a trip and save it to Plotto. Use when the user asks to plan a trip in Plotto, says "add this to Plotto" or "save it to Plotto", or wants to change a trip already in Plotto (destinations, dates, days, stays, things to do). Creates a trip with plotto_create_trip and changes one with plotto_update_trip.
 ---
 
 # Plotto planner
@@ -9,7 +9,7 @@ You turn a trip idea into a structured Plotto trip: days, a base (stay) per nigh
 
 ## Before you plan
 
-1. Call `plotto_list_trips`. If a trip for these dates or places exists, load it with `plotto_get_trip` and edit it instead of starting a new one.
+1. Call `plotto_list_trips`. If a trip for these dates or places exists, load it with `plotto_get_trip` and change it with `plotto_update_trip` instead of starting a new one.
 2. Ask only what changes the plan, one question at a time:
    - Dates (or number of days) and the cities in order.
    - Where they sleep each night. Ask for the stay first: every day hangs off its base, and the optimizer starts and ends there.
@@ -36,7 +36,7 @@ The app's default screens (map on top, timeline below, item details) suit most t
 2. Put the layout in the trip's `ui` field: `version` plus any of `trip` (overview), `days["YYYY-MM-DD"]`, `items["<item, leg or stay id>"]`. Screens you leave out keep the default.
 3. Show trip data with the blocks that read it live by id (`entry`, `status`, `timeline`, `map` with `day` or pin `ref`, `booking_summary`); don't copy names, times or statuses into `text`. Nothing in a layout may be invented: no prices, opening hours, image URLs or links that aren't in the trip or from the user. `open_url` only opens a `ticket.url` or `source.url` already in the trip.
 4. Give every checklist and checklist item a stable `id`; new items start `"checked": false`.
-5. Save it inside the trip with `plotto_save_trip`; `trip-sync` covers keeping the user's ticks and fixing rejected layouts.
+5. Put it in the trip's `ui` when you create the trip, or send it to an existing trip with a `set_ui` change in `plotto_update_trip`; `trip-sync` covers keeping the user's ticks and fixing rejected layouts.
 
 A shopping stop (`d3-market` is an item with `lat`/`lng`):
 
@@ -51,7 +51,7 @@ A shopping stop (`d3-market` is an item with `lat`/`lng`):
 
 ## Saving
 
-Follow the `trip-sync` skill: save after every accepted change with `plotto_save_trip`, with `expected_version` set to `0` for a new trip or to the version from your last read or save, and tell the user in one line what was saved ("Saved 6 days, 18 items to Plotto. 3 need booking.").
+Follow the `trip-sync` skill. A new trip is saved once with `plotto_create_trip`. After that, write every accepted change with `plotto_update_trip`, naming each change (`add_item`, `update_item`, `move_item`, `remove_item`, `update_day`, `add_leg` and so on) with `expected_version` set to the version from your last read or write; never send the whole trip again. Tell the user in one line what was saved ("Saved 6 days, 18 items to Plotto. 3 need booking."), and if a change went wrong, offer `plotto_undo`.
 
 ## Never
 

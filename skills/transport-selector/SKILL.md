@@ -1,6 +1,6 @@
 ---
 name: transport-selector
-description: Choose how to get between places in a trip saved in Plotto (city-to-city legs and hops within a day), with durations and whether to buy in advance, and save them as legs and transport_from_prev. Use when a Plotto trip has more than one city, when the user asks how to get between places on a Plotto trip, or after plotto_optimize_day reorders a day.
+description: Choose how to get between places in a trip saved in Plotto (city-to-city legs and hops within a day), with durations and whether to buy in advance, and save them as legs and transport_from_prev. Use when a Plotto trip has more than one city, when the user asks how to get between places on a Plotto trip, or after plotto_optimize_day proposes a new order for a day.
 ---
 
 # Transport selector
@@ -27,8 +27,8 @@ For every item with coordinates, set `transport_from_prev` (for the first item o
 - Otherwise the local metro, tram or bus: `transit`.
 - `drive` only if they have a car; `taxi` for late nights or luggage days.
 
-`plotto_optimize_day` returns rough straight-line estimates. Treat them as a floor; adjust when you know better and say so. Applying an optimization keeps a mode you already set on a hop and only refreshes its minutes.
+`plotto_optimize_day` returns rough straight-line estimates. Treat them as a floor; adjust when you know better and say so. Its proposed changes keep a mode you already set on a hop and only refresh its minutes.
 
 ## Save
 
-Save with `plotto_save_trip` per the `trip-sync` skill. Tell the user only the choices that cost money or need booking.
+Write them with `plotto_update_trip` per the `trip-sync` skill: `add_leg` or `update_leg` for legs, and `update_item` with `set: { "transport_from_prev": ... }` for hops. Tell the user only the choices that cost money or need booking.

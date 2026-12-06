@@ -42,4 +42,4 @@ Cancellations are the one exception to never downgrading: if a later mail cancel
 End with a count against what the plan expects, in one or two lines:
 "Found 5 of 7 bookings: both flights, 3 hotel nights. Still not found: the Naples hotel and the Vatican tickets."
 
-Then save with `plotto_save_trip` per the `trip-sync` skill. Only upgrade statuses (for example `needs_booking` to `booked`); never downgrade one the trip already has.
+Then write what you found with `plotto_update_trip` per the `trip-sync` skill: `update_item` or `update_leg` for a booking the plan already has, `update_stay` for a hotel (it changes every night of that stay), and `add_item` or `add_leg` for a booking the plan doesn't have yet. Only upgrade statuses (for example `needs_booking` to `booked`); never downgrade one the trip already has.

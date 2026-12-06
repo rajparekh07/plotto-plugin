@@ -25,7 +25,7 @@ List only what needs action, soonest book-by first:
 - **Colosseum**: book by 27 Sep on the official site, timed entry.
 - **Vatican Museums**: book now; Fridays sell out.
 
-Then save with `plotto_save_trip` per the `trip-sync` skill.
+Then write the `ticket` and `status` of each item you checked with `plotto_update_trip`, one `update_item` change per item (`set` holds only those fields), per the `trip-sync` skill.
 
 ## Never
 

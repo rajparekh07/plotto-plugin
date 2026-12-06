@@ -8,7 +8,7 @@ Plan trips with Claude and keep them in Plotto. Claude turns a trip idea into a 
 
 1. Add the plugin, then connect the Plotto connector from the plugin's Connectors tab and sign in to Plotto. Plotto is in a private beta, so new accounts need an invite code.
 2. Ask Claude to plan a trip, for example: "Plan 3 days in Rome in Plotto, staying near Termini."
-3. Ask for changes in the same way ("swap day 2 and day 3", "what do I still need to book?", "put this trip in my calendar"). Changes you make in the app, such as ticking an item as booked, are kept when Claude edits the trip.
+3. Ask for changes in the same way ("swap day 2 and day 3", "what do I still need to book?", "put this trip in my calendar"). Changes you make in the app, such as ticking an item as booked, are kept when Claude edits the trip. If a change goes wrong, ask Claude to undo it.
 
 The plugin has five skills:
 
@@ -20,7 +20,7 @@ The plugin has five skills:
 
 ## Data
 
-The plugin connects Claude to Plotto's server at `https://api.getplotto.app/mcp`. It sends that server the trips you plan: their title, dates, places with coordinates, stays, travel legs, booking statuses and references, notes and any custom screens. Plotto stores them in your Plotto account so you can see them in the app.
+The plugin connects Claude to Plotto's server at `https://api.getplotto.app/mcp`. It sends that server the trips you plan: their title, dates, places with coordinates, stays, travel legs, booking statuses and references, notes and any custom screens. Plotto stores them in your Plotto account so you can see them in the app, and keeps earlier versions of each trip (the last 50, and a deleted trip's for 30 days) so a change can be undone.
 
 You sign in to Plotto with Sign in with Apple or a passkey. Your account keeps your Apple account id and the email Apple shares (which can be a private relay address), or your passkey's public key and the name or email you gave it.
 

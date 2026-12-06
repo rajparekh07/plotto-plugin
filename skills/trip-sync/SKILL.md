@@ -5,34 +5,38 @@ description: Rules for reading and saving Plotto trips so the assistant and the 
 
 # Trip sync
 
-The trip lives on the Plotto server. Two writers edit it: you (through the plotto_ tools) and the user in the Plotto app (marking things booked or done, adding notes, changing times). Every trip carries a `version`, and every save must say which version it builds on.
+The trip lives on the Plotto server. Two writers edit it: you (through the plotto_ tools) and the user in the Plotto app (marking things booked or done, adding notes, changing times). Every trip carries a `version`, and every write must say which version it builds on.
 
 ## Reading
 
 - Call `plotto_get_trip` before you change a trip you have not read in this conversation, and again whenever the user says they changed something in the app.
 - Remember the `version` it returns.
+- Never send the whole trip back to change it: name the changes (below).
 
-## Saving
+## Changing a trip
 
-- `plotto_save_trip` always needs `expected_version`:
-  - a new trip: `0`;
-  - an existing trip: the version from your last `plotto_get_trip`, or the `version` your last successful save returned.
-- After every successful save, use the `version` that save returned for the next one.
-- Build every save from the latest trip you read, not from an older draft in the conversation. Send the whole trip.
-- Keep each existing item's `id`, and keep its `status`, `ref` and `notes` unless the user asked you to change them. Never move an item from `booked`, `confirmed`, `done` or `skipped` back to `planned` or `needs_booking` on your own; the user may have set it in the app without a reference. The one exception is a cancellation (a cancellation mail, or the user says it was cancelled): confirm it with the user, then set it back to `needs_booking` (or remove it) and clear its `ref` and `ticket.ref`, as booking-discovery says.
-- Save after every change the user accepts, not only at the end. Small saves are cheap.
-- On a `version_conflict` error, the trip changed since you read it. Call `plotto_get_trip`, apply only your change on top of what you got, and save with the new version. Never resend your old copy.
-- After saving, tell the user in one line what changed. Report what the tool returned, not what you meant to save.
+- A new trip: `plotto_create_trip` with the whole trip. It refuses a `trip_id` that already exists; then read that trip and change it instead.
+- An existing trip: `plotto_update_trip` with `expected_version` set to the version from your last `plotto_get_trip` or write, and a list of `changes`, one per thing that changes. Anything you don't name stays exactly as it is, so a change can never drop an item by leaving it out.
+  - Items, legs and stays are named by `id`; days by `date`. Item and leg ids are unique across the trip.
+  - `update_item`, `update_leg`, `update_stay` (every night of that stay) and `update_day` take `set`: only the fields that change. A field set to `null` is cleared; a nested object such as `ticket` keeps the fields you don't name. `update_day` with a `base` whose `id` another night already uses joins that stay: the night takes its `ref`, `status` and address, so `{"id": "<stay id>"}` is enough to extend a stay by a night. The exception is a `base` with an `id` new to the trip (or no `id` on a day that had no stay): it replaces that night's stay whole, so send the whole stay with its `id` and `name`; nothing of the old hotel (`ref`, `status`, address) is kept. To change the hotel itself on every night, use `update_stay`.
+  - `add_item` takes `date`, the whole `item` and `after`: the id of the item to follow, `null` to go first, or leave it out to go last. `move_item` takes `id`, and `date`, `after` or both.
+  - `remove_item`, `remove_leg`, `remove_day` remove one thing each. `remove_day` refuses a day that still has items unless you pass `with_items: true`; move the items first when they should stay.
+  - `add_day`, `add_leg`, `update_trip` (title, timezone, currency, notes), `set_ui`, `clear_ui`.
+- The changes apply in order, all or nothing, and the reply gives the new `version` and a one-line summary ("changed 1 item, added 1 item"). Use that version for your next write. Changes that leave the trip as it was write nothing: `saved` and `changed` are `false`, the version stays the same and the summary says no change, so don't tell the user anything was saved.
+- Read before you write: build your changes from the latest trip you read, not from an older draft in the conversation.
+- Keep each existing item's `status`, `ref` and `notes` unless the user asked you to change them. Never move an item from `booked`, `confirmed`, `done` or `skipped` back to `planned` or `needs_booking` on your own; the user may have set it in the app without a reference. The one exception is a cancellation (a cancellation mail, or the user says it was cancelled): confirm it with the user, then set it back to `needs_booking` (or remove it) and clear its `ref` and `ticket.ref`, as booking-discovery says.
+- Write after every change the user accepts, not only at the end. Small updates are cheap.
+- On a `version_conflict` error, the trip changed since you read it. Call `plotto_get_trip`, check your changes still make sense on what you got, and send them again with the new version. Never resend an old copy of the trip.
+- A rejected update stores nothing and keeps the version. Errors under `changes[i]` name a change that can't apply (an unknown id, a missing day, a field the schema doesn't have); other paths point into the changed trip. Fix those and send all the changes again with the same `expected_version`.
+- After writing, tell the user in one line what changed. Report what the tool returned, not what you meant to write.
 
-## Layouts (`ui`)
+## Undo
 
-A trip may carry a custom layout in `ui` (see `plotto-planner`). The user ticks its checklists in the app, and the ticks are stored in `ui`.
+Every write keeps the trip's earlier version: the last 50 per trip, and a deleted trip's versions for 30 days.
 
-- Every save sends the whole trip, so copy `ui` from the trip you last read and change only the screens you mean to. To drop one custom screen, remove its key and send the rest. To drop the whole layout, send `"ui": null`; leaving `ui` out keeps the stored layout.
-- Send only Plotto's fields. A field the schema doesn't have (a typo such as `adress`) comes back as `invalid` with its path and the likely name; fix it rather than dropping data. `version`, `start_date`, `end_date` and `updated_at` from a read may be sent back and are ignored.
-- Keep block and checklist item `id`s stable and keep every `checked` value from the latest read; never reset ticks the user made.
-- When you remove or rename an item, leg, stay or day, remove or update the `ui` blocks that point at it, or the save is rejected.
-- If `plotto_save_trip` rejects the layout, nothing was saved and the version did not change. Each error has a `path` (such as `ui.days["2026-10-04"].children[2].pins[0].lat`) and a message saying how to fix it. Fix only those, and resave with the same `expected_version`. If it still fails after two rounds, save without your `ui` change and tell the user the custom screen was not saved.
+- When a change went wrong (the user says something disappeared or changed by mistake, or your own update did more than intended), offer to undo it. `plotto_get_history` lists the versions with who made each (`claude`, `app`, `undo`, or `seed` for a sample trip) and a summary.
+- `plotto_undo` with `expected_version` (the current version) restores the version before it, or `to_version`. It writes a new version, so it can itself be undone. Changes the user made in the app after that version are undone too; say so before you undo past an `app` entry.
+- A deleted trip shows as `deleted` in `plotto_get_history`; `plotto_undo` with the version it shows brings it back, for 30 days unless a new trip was made with that id since. Use `plotto_undo` rather than recreating a deleted trip: a new trip under the same id erases the deleted one's history.
 
 ## What the app shows
 
@@ -40,7 +44,7 @@ The app renders only stored data. Never say "it's in Plotto" unless the save suc
 
 ## Optimizing a day
 
-Call `plotto_optimize_day` with `apply: false` first and show the new order. Apply it (with `apply: true` and `expected_version`) only after the user agrees. Applying saves the trip and returns its new `version`; use that for your next save. Applying keeps any transport mode already chosen for a hop.
+`plotto_optimize_day` only proposes: it returns the new order, the minutes saved, the `version` it is based on and the `changes` that would apply it. Show the user the new order. Once they agree, send those `changes` to `plotto_update_trip` with that `version` as `expected_version`. The changes keep any transport mode already chosen for a hop. On a `version_conflict`, ask for a new proposal.
 
 ## Calendar export
 
@@ -48,7 +52,7 @@ When the user wants the trip in their calendar, call `plotto_export`. It returns
 
 ## Deleting
 
-`plotto_delete_trip` cannot be undone. Use it only when the user asks to delete that trip, and name the trip before you do. Pass the version you read as `expected_version`; a `version_conflict` means the trip changed since, so read it again and check with the user before deleting.
+Use `plotto_delete_trip` only when the user asks to delete that trip, and name the trip before you do. Pass the version you read as `expected_version`; a `version_conflict` means the trip changed since, so read it again and check with the user before deleting. A deleted trip can be brought back with `plotto_undo` for 30 days, unless a new trip was made with that id; after that it is gone. Use `plotto_undo` rather than recreating it.
 
 ## Privacy
 
