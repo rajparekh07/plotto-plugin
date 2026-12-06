@@ -28,6 +28,8 @@ When a trip changes, the server sends your iPhone a silent notification through 
 
 Plotto never reads your mail. When you ask Claude to look for bookings, Claude searches your mailbox with the mail connector you already have in Claude, and saves only booking fields to Plotto (reference, provider, times, places, and the mail's id so it can be found again). Mail text, payment details, ID numbers and other travellers' details are never saved.
 
+The owner of a trip can share it with an invite link. Each link lets one person join, within 7 days. Everyone on a shared trip sees and changes the whole trip, in the app or with their own Claude, sees who made the latest change, and sees the others' names (a passkey's name, or the email Apple shares). People who join see its earlier versions only from when they joined. Anyone who has a link can see the trip's title and dates until it is used or expires, and whoever opens it signed in also sees the owner's name. Removing someone, or deleting the trip, takes it away from them.
+
 The plugin runs no code on your computer and contains only skills and the connector address.
 
 The full privacy policy, including how to delete your account, is at https://api.getplotto.app/privacy.

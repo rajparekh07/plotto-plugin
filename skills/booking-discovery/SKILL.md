@@ -27,7 +27,7 @@ Open each candidate and read it. A subject line is not enough: confirm the date,
 
 For each confirmed booking, map it to the trip and save only:
 
-- `status`: `booked` (or `confirmed` if the mail is a final confirmation with a reference and nothing left to do).
+- `status`: `booked`. Don't use `confirmed`; the app shows a booking the same way either way.
 - `ref`: the booking reference exactly as written. For a timed ticket also set `ticket` to `{ "required": true, "ref": "<same reference>" }`, keeping any ticket fields already there (`book_by`, `platform`, `url`).
 - `platform`: who it was booked with.
 - Times, dates, places and coordinates that the mail states.

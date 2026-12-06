@@ -14,7 +14,7 @@ Pick one and save it as a leg. `dep` and `arr` are local times where each happen
 
 Rules of thumb to verify, not to assert:
 - High-speed and long-distance trains and most flights get dearer closer to the date: `needs_booking` with a note.
-- Regional trains, metros and city buses are usually bought on the day: `walk_in`.
+- Regional trains, metros and city buses are usually bought on the day: leave them `planned` (don't use `walk_in`).
 - Ferries in peak season and night trains sell out: `needs_booking`.
 
 Check timetables and operators by searching; do not quote a departure time you have not seen.
