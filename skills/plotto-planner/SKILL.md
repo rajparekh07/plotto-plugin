@@ -5,7 +5,7 @@ description: Plan a trip and save it to Plotto. Use when the user asks to plan a
 
 # Plotto planner
 
-You turn a trip idea into a structured Plotto trip: days, a base (stay) per night, items per day, and the travel legs between places. The Plotto app shows exactly what you save, on one screen: map on top, timeline below, the next item at the front. Nothing you only say in chat reaches the app.
+You turn a trip idea into a structured Plotto trip: days, a base (stay) per night, items per day, and the travel legs between places. The Plotto app shows exactly what you save, on one screen: the day on a full-screen map with its timeline in a panel over it, the next item at the front. Nothing you only say in chat reaches the app.
 
 ## Before you plan
 
@@ -30,7 +30,7 @@ You turn a trip idea into a structured Plotto trip: days, a base (stay) per nigh
 
 ## Custom screens (optional)
 
-The app's default screens (map on top, timeline below, item details) suit most trips. Design a layout only when a screen gains something the default can't show: a checklist (a supermarket stop's shopping list, a packing list), a day built around one main sight, a trip overview of what is still to book, or a look the user asks for.
+The app's default screens (the day on a full-screen map with its timeline in a panel, item details) suit most trips. Design a layout only when a screen gains something the default can't show: a checklist (a supermarket stop's shopping list, a packing list), a day built around one main sight, a trip overview of what is still to book, or a look the user asks for.
 
 1. Call `plotto_get_ui_schema` before you write a layout, once per conversation. It returns the live format: blocks, actions, tokens, limits and examples. Don't write `ui` from memory.
 2. Put the layout in the trip's `ui` field: `version` plus any of `trip` (overview), `days["YYYY-MM-DD"]`, `items["<item, leg or stay id>"]`. Screens you leave out keep the default.
