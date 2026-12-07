@@ -22,6 +22,8 @@ The plugin has five skills:
 
 The plugin connects Claude to Plotto's server at `https://api.getplotto.app/mcp`. It sends that server the trips you plan: their title, dates, places with coordinates, stays, travel legs, booking statuses and references, notes and any custom screens. Plotto stores them in your Plotto account so you can see them in the app, and keeps earlier versions of each trip (the last 50, and a deleted trip's for 30 days) so a change can be undone.
 
+The server keeps a log line for each request: which tool was called, whether it worked, how long it took, the answer's size and your Plotto user id, never trip content or your IP address. Log files are deleted after 180 days. Each account and each sign-in address has a request limit, held in memory only.
+
 You sign in to Plotto with Sign in with Apple or a passkey. Your account keeps your Apple account id and the email Apple shares (which can be a private relay address), or your passkey's public key and the name or email you gave it.
 
 When a trip changes, the server sends your iPhone a silent notification through Apple's push service. It carries only the trip's id and version number. A custom screen can show a picture from a web address Claude has seen, such as a museum's page; the app loads it directly from that site, without cookies, so that site sees an ordinary image request from your phone.
@@ -29,6 +31,8 @@ When a trip changes, the server sends your iPhone a silent notification through 
 Plotto never reads your mail. When you ask Claude to look for bookings, Claude searches your mailbox with the mail connector you already have in Claude, and saves only booking fields to Plotto (reference, provider, times, places, and the mail's id so it can be found again). Mail text, payment details, ID numbers and other travellers' details are never saved.
 
 The owner of a trip can share it with an invite link. Each link lets one person join, within 7 days. Everyone on a shared trip sees and changes the whole trip, in the app or with their own Claude, sees who made the latest change, and sees the others' names (a passkey's name, or the email Apple shares). People who join see its earlier versions only from when they joined. Anyone who has a link can see the trip's title and dates until it is used or expires, and whoever opens it signed in also sees the owner's name.
+
+Plotto gives each trip a readable name made from its title and dates, such as `rome-oct-3-5-2026`, which Claude uses to refer to the trip and to find it when a chat names it. A trip gets a new name when its title or dates change and keeps its 10 most recent earlier ones, so older chats still find it; a deleted trip's names are kept for 30 days, then deleted (at once if a new trip is made with its id). Someone a trip is shared with has names of their own for it.
 
 Invite links, the trip links Claude gives you after a save, and the sign-in pages are at `https://link.getplotto.app`, served by the same Plotto server. A trip link holds only the trip's id; its page shows nothing of the trip, and Plotto keeps no record of anyone opening it. Removing someone, or deleting the trip, takes it away from them.
 

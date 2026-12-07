@@ -1,11 +1,21 @@
 ---
 name: plotto-planner
-description: Plan a trip and save it to Plotto. Use when the user asks to plan a trip in Plotto, says "add this to Plotto" or "save it to Plotto", or wants to change a trip already in Plotto (destinations, dates, days, stays, things to do). Creates a trip with plotto_create_trip and changes one with plotto_update_trip.
+description: Plan a trip and save it to Plotto. Use when the user asks to plan a trip in Plotto, says "add this to Plotto" or "save it to Plotto", wants to change a trip already in Plotto (destinations, dates, days, stays, things to do), or names a Plotto trip by its slug (like lisbon-dec-14-17-2026). Creates a trip with plotto_create_trip and changes one with plotto_update_trip.
 ---
 
 # Plotto planner
 
 You turn a trip idea into a structured Plotto trip: days, a base (stay) per night, items per day, and the travel legs between places. The Plotto app shows exactly what you save, on one screen: the day on a full-screen map with its timeline in a panel over it, the next item at the front. Nothing you only say in chat reaches the app.
+
+## A trip named by its slug
+
+Every Plotto trip has a slug, a readable name Plotto makes from its title and dates, like `lisbon-dec-14-17-2026` (with `-2`, `-3` when the user has two by that name). A message that names a Plotto trip by its slug, such as "About my Plotto trip lisbon-dec-14-17-2026: …", possibly with a day or a place ("…, Wednesday 15 December: …", "About Time Out Market on Wednesday 15 December, my Plotto trip lisbon-dec-14-17-2026: …"), is about that trip:
+
+1. Call `plotto_get_trip` with the slug as `trip_id` first, before anything else, including before `plotto_list_trips` or any question.
+2. If the answer has `matched_earlier_slug: true`, the slug in the message is an earlier name: the trip was renamed or its dates changed since. Before you answer, tell the user the trip is now called its current `title`, with its current dates.
+3. Then answer about that trip, and that day or place if the message names one, from what the trip holds.
+4. In later calls, use the `trip_id` and `slug` the answer returned.
+5. If the trip is not found, say so, using the message the tool returned (it says when the trip was deleted), and ask which trip they mean. Never pick another trip with a similar name.
 
 ## Before you plan
 
@@ -18,7 +28,7 @@ You turn a trip idea into a structured Plotto trip: days, a base (stay) per nigh
 
 ## Drafting the trip
 
-- Set `trip_id` (a lowercase slug such as `rome-naples-oct-2026`, letters, digits and dashes only) and `title`. Before using a new `trip_id`, check `plotto_list_trips` so you don't collide with an existing trip.
+- Set `trip_id` (a short lowercase id such as `rome-naples-oct-2026`, letters, digits and dashes only) and `title`. Before using a new `trip_id`, check `plotto_list_trips` so you don't reuse an existing trip's id. Plotto also refuses a `trip_id` that is already one of the user's slugs, including earlier slugs and a recently deleted trip's, which the list doesn't show: when `plotto_create_trip` refuses the `trip_id` that way, pick another one (or, if the refusal names a trip the user meant, change that trip instead). Don't set a slug: Plotto makes it from the title and dates and returns it with each save.
 - One `day` per calendar date, in the destination's local time. Set `timezone` on the trip (IANA name, e.g. `Europe/Rome`); on a day spent in another zone, set that day's own `timezone`.
 - Always set `country` on the trip from what the user asked for: the ISO 3166-1 alpha-2 code of the main destination in capitals (`GB` for London, `IN` for Mumbai, `IT` for Rome). For a trip through several countries, the one the trip is about (where most nights are). The app shows its flag on the trip; a code it doesn't know is refused.
 - `base` on each day is the stay for that night. Repeat the same stay, with the same `id` (`stay-rome`), on each of its nights.

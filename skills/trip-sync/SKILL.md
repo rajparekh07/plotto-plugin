@@ -10,12 +10,15 @@ The trip lives on the Plotto server. Two writers edit it: you (through the plott
 ## Reading
 
 - Call `plotto_get_trip` before you change a trip you have not read in this conversation, and again whenever the user says they changed something in the app.
+- A message that names a Plotto trip by its slug (like `lisbon-dec-14-17-2026`), possibly with a day or a place, is about that trip: call `plotto_get_trip` with the slug first, then answer.
+- Every `trip_id` argument takes the trip's id, a shared trip's `sh_` id, or any of its slugs, current or earlier, except `plotto_create_trip`'s, which is the new trip's own id. Every answer about a trip gives its `trip_id` and current `slug`; use those in later calls. A rename or a date change gives the trip a new slug, and its 10 most recent earlier slugs still find it.
+- If an answer has `matched_earlier_slug: true`, the slug you sent is an earlier name: the trip was renamed or its dates changed since. Tell the user its current title and dates before you answer.
 - Remember the `version` it returns.
 - Never send the whole trip back to change it: name the changes (below).
 
 ## Changing a trip
 
-- A new trip: `plotto_create_trip` with the whole trip. It refuses a `trip_id` that already exists; then read that trip and change it instead.
+- A new trip: `plotto_create_trip` with the whole trip. It refuses a `trip_id` that already exists; then read that trip and change it instead. It also refuses a `trip_id` that is already one of the user's slugs (of another trip, or of a recently deleted one): pick another `trip_id`, or change the trip the refusal names if that is the one the user meant.
 - An existing trip: `plotto_update_trip` with `expected_version` set to the version from your last `plotto_get_trip` or write, and a list of `changes`, one per thing that changes. Anything you don't name stays exactly as it is, so a change can never drop an item by leaving it out.
   - Items, legs and stays are named by `id`; days by `date`. Item and leg ids are unique across the trip.
   - `update_item`, `update_leg`, `update_stay` (every night of that stay) and `update_day` take `set`: only the fields that change. A field set to `null` is cleared; a nested object such as `ticket` keeps the fields you don't name. `update_day` with a `base` whose `id` another night already uses joins that stay: the night takes its `ref`, `status` and address, so `{"id": "<stay id>"}` is enough to extend a stay by a night. The exception is a `base` with an `id` new to the trip (or no `id` on a day that had no stay): it replaces that night's stay whole, so send the whole stay with its `id` and `name`; nothing of the old hotel (`ref`, `status`, address) is kept. To change the hotel itself on every night, use `update_stay`.
