@@ -1,7 +1,5 @@
 # Plotto
 
-![Plotto: plan the trip with Claude, then see it on your iPhone, with the day's map on top and the timeline below](banner.png)
-
 Plan trips with Claude and keep them in Plotto. Claude turns a trip idea into a day-by-day plan with a stay for each night, places to visit, travel between cities and what to book ahead, then saves it to your Plotto account. The Plotto iPhone app shows the same trip on a map and a timeline, and Claude can design custom screens for it, such as a packing or shopping checklist.
 
 ## Use it
