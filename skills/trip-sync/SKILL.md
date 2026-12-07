@@ -29,7 +29,7 @@ The trip lives on the Plotto server. Two writers edit it: you (through the plott
 - Write after every change the user accepts, not only at the end. Small updates are cheap.
 - On a `version_conflict` error, the trip changed since you read it. Call `plotto_get_trip`, check your changes still make sense on what you got, and send them again with the new version. Never resend an old copy of the trip.
 - A rejected update stores nothing and keeps the version. Errors under `changes[i]` name a change that can't apply (an unknown id, a missing day, a field the schema doesn't have); other paths point into the changed trip. Fix those and send all the changes again with the same `expected_version`.
-- After writing, tell the user in one line what changed. Report what the tool returned, not what you meant to write. A write that saved returns `trip_url`, a link that opens the trip in the Plotto app on the user's iPhone: end that line with it, as a link.
+- After writing, tell the user in one line what changed. Report what the tool returned, not what you meant to write. A write that saved returns `trip_url`, a `https://link.getplotto.app/t/...` link that opens the trip in the Plotto app on the user's iPhone: end that line with it, as a link, exactly as returned (never build one yourself or change its host).
 
 ## Undo
 
