@@ -20,12 +20,13 @@ You turn a trip idea into a structured Plotto trip: days, a base (stay) per nigh
 
 - Set `trip_id` (a lowercase slug such as `rome-naples-oct-2026`, letters, digits and dashes only) and `title`. Before using a new `trip_id`, check `plotto_list_trips` so you don't collide with an existing trip.
 - One `day` per calendar date, in the destination's local time. Set `timezone` on the trip (IANA name, e.g. `Europe/Rome`); on a day spent in another zone, set that day's own `timezone`.
+- Always set `country` on the trip from what the user asked for: the ISO 3166-1 alpha-2 code of the main destination in capitals (`GB` for London, `IN` for Mumbai, `IT` for Rome). For a trip through several countries, the one the trip is about (where most nights are). The app shows its flag on the trip; a code it doesn't know is refused.
 - `base` on each day is the stay for that night. Repeat the same stay, with the same `id` (`stay-rome`), on each of its nights.
 - 3 to 5 items per day for a normal pace. Leave gaps for meals and walking.
 - Every item that is a place needs `lat` and `lng`. Use coordinates you are confident about; if unsure, leave them out and say so rather than guessing. Items without coordinates still show in the timeline but not on the map.
 - Give each item a short stable `id` (`d1-colosseum`). Keep ids when you edit, so the app keeps the user's status changes.
 - Times are local `HH:MM`. Only set `start` when there is a reason (opening time, booking slot, ticket time). Set `pinned: true` on items whose time cannot move.
-- Status: new items start as `planned`, except what the user or discovery shows is booked (`booked`, with its `ref`) and what must be booked ahead (`needs_booking`). Don't use `confirmed` or `walk_in`; the app shows nothing for `planned`, so it is the right default for everything else. Items that already exist keep their status (see `trip-sync`). Run `advance-booking-check` on the activities, and `transport-selector` on the legs and hops.
+- Status: new items start as `planned`, except what the user or discovery shows is booked (`booked`, with its `ref`) and what must be booked ahead (`needs_booking`). Don't use `confirmed` or `walk_in`; the app shows nothing for `planned`, so it is the right default for everything else. Items that already exist keep their status (see `trip-sync`). Run `advance-booking-check` on the activities, and `transport-selector` on the legs, the hops and every transfer (each gets a step-by-step `route`).
 - `source.kind` is `assistant` for anything you proposed, `user` for what the user told you, `email` for what discovery found.
 
 ## Custom screens (optional)
@@ -51,7 +52,7 @@ A shopping stop (`d3-market` is an item with `lat`/`lng`):
 
 ## Saving
 
-Follow the `trip-sync` skill. A new trip is saved once with `plotto_create_trip`. After that, write every accepted change with `plotto_update_trip`, naming each change (`add_item`, `update_item`, `move_item`, `remove_item`, `update_day`, `add_leg` and so on) with `expected_version` set to the version from your last read or write; never send the whole trip again. Tell the user in one line what was saved ("Saved 6 days, 18 items to Plotto. 3 need booking."), and if a change went wrong, offer `plotto_undo`.
+Follow the `trip-sync` skill. A new trip is saved once with `plotto_create_trip`. After that, write every accepted change with `plotto_update_trip`, naming each change (`add_item`, `update_item`, `move_item`, `remove_item`, `update_day`, `add_leg` and so on) with `expected_version` set to the version from your last read or write; never send the whole trip again. Tell the user in one line what was saved ("Saved 6 days, 18 items to Plotto. 3 need booking." followed by the `trip_url` the save returned, as a link that opens the trip in the app), and if a change went wrong, offer `plotto_undo`.
 
 ## Never
 

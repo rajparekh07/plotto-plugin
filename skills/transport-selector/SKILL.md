@@ -1,6 +1,6 @@
 ---
 name: transport-selector
-description: Choose how to get between places in a trip saved in Plotto (city-to-city legs and hops within a day), with durations and whether to buy in advance, and save them as legs and transport_from_prev. Use when a Plotto trip has more than one city, when the user asks how to get between places on a Plotto trip, or after plotto_optimize_day proposes a new order for a day.
+description: Choose how to get between places in a trip saved in Plotto (city-to-city legs, hops within a day, and step-by-step routes for transfers such as airport to hotel), with durations, lines, stations and the local cab apps to use, and save them as legs, transport_from_prev and route. Use when a Plotto trip has more than one city, has an airport or station transfer or a stop reached by transit or cab, when the user asks how to get between places on a Plotto trip, or after plotto_optimize_day proposes a new order for a day.
 ---
 
 # Transport selector
@@ -29,6 +29,31 @@ For every item with coordinates, set `transport_from_prev` (for the first item o
 
 `plotto_optimize_day` returns rough straight-line estimates. Treat them as a floor; adjust when you know better and say so. Its proposed changes keep a mode you already set on a hop and only refresh its minutes.
 
+## Transfers, step by step (`route`)
+
+Every transfer (airport or station to the stay, the stay to the airport, any `transport` item) and every stop reached by transit or cab gets a `route`, so the app can show it as a map with one row per step. Never put the way in `notes` as a paragraph instead.
+
+- `from` and `to`: the real places, by their own names ("Heathrow Terminal 2", "Citadines Trafalgar Square"), with `address`, `lat` and `lng` looked up, not guessed.
+- `steps`, in order, one per ride or walk. Each has `mode` (`walk`, `subway`, `train`, `tram`, `bus`, `ferry`, `taxi`, `drive`, `bike`; `transit` only when the vehicle isn't known), `minutes`, and `to` (the station or stop to get off at, or the place walked to). For rides add:
+  - `line` as signed ("Elizabeth line", "Northern line", "Bus 73", "Heathrow Express") and `line_color` as #RRGGBB when the line has an official colour;
+  - `from` (the station or stop boarded) and `direction` (the terminus or heading on the signs: "towards Abbey Wood");
+  - `stops` when known;
+  - `notes` for what matters at that step: which terminal station, platform, which exit, "change here", "tap in with contactless", the last train.
+- `lat` and `lng` on every station and stop you can look up, so the map draws each ride in its line's colour; a stretch with no coordinates shows only as a plain grey line. Always on a taxi step's `from` (pickup) and `to` (drop-off).
+
+Check lines, stations and times against the operator or a journey planner; do not give a line, exit or time you have not seen.
+
+Example, Heathrow to Trafalgar Square:
+`{ "from": { "name": "Heathrow Terminal 2", "lat": 51.4713, "lng": -0.4527 }, "to": { "name": "Citadines Trafalgar Square", "address": "18-21 Northumberland Ave, London", "lat": 51.5069, "lng": -0.1254 }, "steps": [ { "mode": "walk", "to": { "name": "Heathrow Terminals 2 & 3 station", "lat": 51.4713, "lng": -0.4547 }, "minutes": 5, "notes": "Follow the purple Elizabeth line signs from arrivals." }, { "mode": "train", "line": "Elizabeth line", "line_color": "#6950A1", "direction": "towards Abbey Wood", "from": { "name": "Heathrow Terminals 2 & 3", "lat": 51.4713, "lng": -0.4547 }, "to": { "name": "Tottenham Court Road", "lat": 51.5165, "lng": -0.1308 }, "stops": 8, "minutes": 30 }, { "mode": "subway", "line": "Northern line", "line_color": "#000000", "direction": "southbound, Charing Cross branch", "from": { "name": "Tottenham Court Road", "lat": 51.5165, "lng": -0.1308 }, "to": { "name": "Charing Cross", "lat": 51.508, "lng": -0.1247 }, "minutes": 5, "notes": "Change here." }, { "mode": "walk", "to": { "name": "Citadines Trafalgar Square" }, "minutes": 4, "notes": "Trafalgar Square exit." } ] }`
+
+### Cab steps (`ride_apps`)
+
+For a `taxi` step, recommend the ride apps that actually operate in that city, best first, each with a one-line `reason` from current information (reliability at that airport, price, a dedicated pickup zone, licensed taxis): `"ride_apps": [ { "provider": "uber", "reason": "Most reliable at T2 arrivals" }, { "provider": "ola", "reason": "Often cheaper" } ]`.
+
+- `provider` is one of `uber`, `lyft`, `bolt`, `ola`, `rapido`, `grab`, `careem`, `freenow`; leave out apps that aren't on that list or don't run there.
+- Name the provider only. Never give a URL: the app builds the link from the step's pickup and drop-off and opens the cab app, or its App Store page.
+- Booking and paying stay in the cab app; say so if the user asks Plotto to book a ride.
+
 ## Save
 
-Write them with `plotto_update_trip` per the `trip-sync` skill: `add_leg` or `update_leg` for legs, and `update_item` with `set: { "transport_from_prev": ... }` for hops. Tell the user only the choices that cost money or need booking.
+Write them with `plotto_update_trip` per the `trip-sync` skill: `add_leg` or `update_leg` for legs, and `update_item` with `set: { "transport_from_prev": ... }` for hops and `set: { "route": ... }` for routes (a route replaces the old one whole, so send all of it; `"route": null` removes one). Tell the user only the choices that cost money or need booking.
