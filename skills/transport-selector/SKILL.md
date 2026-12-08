@@ -33,6 +33,7 @@ For every item with coordinates, set `transport_from_prev` (for the first item o
 
 Every transfer (airport or station to the stay, the stay to the airport, any `transport` item) and every stop reached by transit or cab gets a `route`, so the app can show it as a map with one row per step. Never put the way in `notes` as a paragraph instead.
 
+- A transfer at the other end of a leg, in another zone than its day's (the cab from home to the airport on the morning of the flight out), sets the item's `tz` (IANA) and gives `start` and `end` in that zone's local time.
 - `from` and `to`: the real places, by their own names ("Heathrow Terminal 2", "Citadines Trafalgar Square"), with `address`, `lat` and `lng` looked up, not guessed.
 - `steps`, in order, one per ride or walk. Each has `mode` (`walk`, `subway`, `train`, `tram`, `bus`, `ferry`, `taxi`, `drive`, `bike`; `transit` only when the vehicle isn't known), `minutes`, and `to` (the station or stop to get off at, or the place walked to). For rides add:
   - `line` as signed ("Elizabeth line", "Northern line", "Bus 73", "Heathrow Express") and `line_color` as #RRGGBB when the line has an official colour;
