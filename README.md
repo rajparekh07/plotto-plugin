@@ -12,7 +12,7 @@ Plan trips with Claude and keep them in Plotto. Claude turns a trip idea into a 
 
 ## Use it
 
-1. Add the plugin, then connect the Plotto connector from the plugin's Connectors tab and sign in to Plotto. Plotto is in a private beta, so new accounts need an invite code.
+1. Add the plugin, then connect the Plotto connector from the plugin's Connectors tab and sign in to Plotto. Plotto is in a private beta, so new accounts made with a passkey need an invite code; Sign in with Apple needs none.
 2. Ask Claude to plan a trip, for example: "Plan 3 days in Rome in Plotto, staying near Termini."
 3. Ask for changes in the same way ("swap day 2 and day 3", "what do I still need to book?", "put this trip in my calendar"). Changes you make in the app, such as ticking an item as booked, are kept when Claude edits the trip. If a change goes wrong, ask Claude to undo it.
 
