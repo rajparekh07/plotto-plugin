@@ -1,5 +1,13 @@
 # Plotto
 
+**What this plugin can do.** This plugin connects Claude to the Plotto server (`https://api.getplotto.app/mcp`). Its tools can create, change and delete your trips in your Plotto account, and undo those changes.
+
+- **Delete:** yes. One tool deletes a trip. It can be undone for 30 days.
+- **Change access:** yes, only by deleting. Deleting a trip you own and have shared removes it for everyone on it, so they lose access. Deleting a trip someone shared with you takes only you off it. No tool invites anyone or shares a trip; invite links are made only in the Plotto iPhone app.
+- **Send:** no tool sends email, chat messages or invites. When a trip changes, the server sends a silent push notification to the Plotto app on the iPhones of the people on that trip so the app can refresh. It carries only the trip's id and version and shows nothing on screen.
+- **Publish:** no. Nothing is posted or made public.
+- **Pay:** no. Nothing is bought, booked or paid for.
+
 Plan trips with Claude and keep them in Plotto. Claude turns a trip idea into a day-by-day plan with a stay for each night, places to visit, travel between cities and what to book ahead, then saves it to your Plotto account. The Plotto iPhone app shows the same trip on a map and a timeline, and Claude can design custom screens for it, such as a packing or shopping checklist.
 
 ## Use it

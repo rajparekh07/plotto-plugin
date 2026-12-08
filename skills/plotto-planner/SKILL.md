@@ -1,6 +1,6 @@
 ---
 name: plotto-planner
-description: Plan a trip and save it to Plotto. Use when the user asks to plan a trip in Plotto, says "add this to Plotto" or "save it to Plotto", wants to change a trip already in Plotto (destinations, dates, days, stays, things to do), or names a Plotto trip by its slug (like lisbon-dec-14-17-2026). Creates a trip with plotto_create_trip and changes one with plotto_update_trip.
+description: Plan a trip and save it to Plotto. Use when the user asks to plan a trip in Plotto, says "add this to Plotto" or "save it to Plotto", wants to change a trip already in Plotto (destinations, dates, days, stays, things to do), or names a Plotto trip by its slug (like lisbon-dec-14-17-2026). Creates a trip with plotto_create_trip and changes one with plotto_update_trip. These tools create and change trips in the user's Plotto account; on a shared trip a change is seen by everyone on it. It never sends messages, publishes or pays.
 ---
 
 # Plotto planner

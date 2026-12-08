@@ -1,6 +1,6 @@
 ---
 name: booking-discovery
-description: Find the user's existing bookings for a trip saved in Plotto in their own connected mailbox (via the assistant's Gmail or Outlook connector) and attach them to that trip. Use when planning a Plotto trip whose dates are known, when the user says they booked something for a Plotto trip, or asks what they have booked for it.
+description: Find the user's existing bookings for a trip saved in Plotto in their own connected mailbox (via the assistant's Gmail or Outlook connector) and attach them to that trip. Use when planning a Plotto trip whose dates are known, when the user says they booked something for a Plotto trip, or asks what they have booked for it. It only reads the mailbox, never sends mail, and changes the trip with plotto_update_trip.
 ---
 
 # Booking discovery

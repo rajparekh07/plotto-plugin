@@ -1,8 +1,8 @@
 {
   "name": "plotto",
   "displayName": "Plotto",
-  "version": "0.4.6",
-  "description": "Plan trips with Claude and keep them in Plotto, shown in the Plotto iPhone app. Its tools read, create, change, undo and delete your trips; they never pay, send messages or publish.",
+  "version": "0.4.7",
+  "description": "Plan trips with Claude in Plotto. Its tools create, change and delete your trips (deleting a shared trip removes others' access); they never send messages, publish or pay.",
   "author": {
     "name": "Plotto",
     "url": "https://getplotto.app"

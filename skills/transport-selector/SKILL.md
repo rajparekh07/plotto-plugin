@@ -1,6 +1,6 @@
 ---
 name: transport-selector
-description: Choose how to get between places in a trip saved in Plotto (city-to-city legs, hops within a day, and step-by-step routes for transfers such as airport to hotel), with durations, lines, stations and the local cab apps to use, and save them as legs, transport_from_prev and route. Use when a Plotto trip has more than one city, has an airport or station transfer or a stop reached by transit or cab, when the user asks how to get between places on a Plotto trip, or after plotto_optimize_day proposes a new order for a day.
+description: Choose how to get between places in a trip saved in Plotto (city-to-city legs, hops within a day, and step-by-step routes for transfers such as airport to hotel), with durations, lines, stations and the local cab apps to use, and save them as legs, transport_from_prev and route. Use when a Plotto trip has more than one city, has an airport or station transfer or a stop reached by transit or cab, when the user asks how to get between places on a Plotto trip, or after plotto_optimize_day proposes a new order for a day. It changes the trip with plotto_update_trip; it never books or pays for transport.
 ---
 
 # Transport selector

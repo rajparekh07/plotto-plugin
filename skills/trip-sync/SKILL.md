@@ -1,6 +1,6 @@
 ---
 name: trip-sync
-description: Rules for reading and saving Plotto trips so the assistant and the Plotto iPhone app never overwrite each other. Use whenever you call any plotto_ tool.
+description: Rules for reading and saving Plotto trips so the assistant and the Plotto iPhone app never overwrite each other. Use whenever you call any plotto_ tool. Covers the tools that change a trip (plotto_update_trip), restore an earlier version (plotto_undo) and delete a trip (plotto_delete_trip); deleting a trip the user owns and has shared also removes everyone else's access to it.
 ---
 
 # Trip sync

@@ -1,6 +1,6 @@
 ---
 name: advance-booking-check
-description: For each activity in a trip saved in Plotto, decide whether it needs a ticket booked in advance, by when, and on which official platform, then set the item's ticket fields and status. Use after drafting a Plotto plan, when the user adds a sight to a Plotto trip, or asks what they still need to book for it.
+description: For each activity in a trip saved in Plotto, decide whether it needs a ticket booked in advance, by when, and on which official platform, then set the item's ticket fields and status. Use after drafting a Plotto plan, when the user adds a sight to a Plotto trip, or asks what they still need to book for it. It changes the trip's items with plotto_update_trip; it never books, buys or pays for a ticket.
 ---
 
 # Advance-booking check
