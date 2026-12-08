@@ -1,7 +1,7 @@
 {
   "name": "plotto",
   "displayName": "Plotto",
-  "version": "0.4.7",
+  "version": "0.4.8",
   "description": "Plan trips with Claude in Plotto. Its tools create, change and delete your trips (deleting a shared trip removes others' access); they never send messages, publish or pay.",
   "author": {
     "name": "Plotto",
