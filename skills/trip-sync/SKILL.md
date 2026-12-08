@@ -40,7 +40,7 @@ The trip lives on the Plotto server. Two writers edit it: you (through the plott
 
 Every write keeps the trip's earlier version: the last 50 per trip, and a deleted trip's versions for 30 days.
 
-- When a change went wrong (the user says something disappeared or changed by mistake, or your own update did more than intended), offer to undo it. `plotto_get_history` lists the versions with who made each (`claude`, `app`, `undo`, or `seed` for a sample trip) and a summary.
+- When a change went wrong (the user says something disappeared or changed by mistake, or your own update did more than intended), offer to undo it. `plotto_get_history` lists the versions with who made each (`assistant`, with the assistant's name when known; `app`; `undo`; or `seed` for a sample trip) and a summary.
 - `plotto_undo` with `expected_version` (the current version) restores the version before it, or `to_version`. It writes a new version, so it can itself be undone. Changes the user made in the app after that version are undone too; say so before you undo past an `app` entry.
 - A deleted trip shows as `deleted` in `plotto_get_history`; `plotto_undo` with the version it shows brings it back, for 30 days unless a new trip was made with that id since. Use `plotto_undo` rather than recreating a deleted trip: a new trip under the same id erases the deleted one's history.
 
