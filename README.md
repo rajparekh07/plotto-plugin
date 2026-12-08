@@ -16,6 +16,18 @@ The plugin has five skills:
 - **transport-selector** chooses how to get between cities and between stops in a day.
 - **booking-discovery** finds bookings you already made in your own mailbox, only when you ask or agree.
 
+## What the server's tools can do
+
+The Plotto server has ten tools. They work only on your own Plotto trips and on trips someone shared with you.
+
+- **Read only, change nothing:** `plotto_list_trips`, `plotto_get_trip`, `plotto_get_history` (a trip's earlier versions), `plotto_optimize_day` (proposes a shorter order for one day's stops without saving it), `plotto_export` (gives a trip as a calendar file for you to import yourself) and `plotto_get_ui_schema` (the layout format for custom screens).
+- **Create:** `plotto_create_trip` makes a new trip in your account.
+- **Change:** `plotto_update_trip` changes a trip: its title, dates, days, places, stays, travel legs, booking statuses, notes and custom screens. On a shared trip, everyone on it sees the change.
+- **Undo:** `plotto_undo` puts a trip back to an earlier version, or brings back a trip deleted in the last 30 days.
+- **Delete:** `plotto_delete_trip` deletes a trip. It can be brought back with `plotto_undo` for 30 days; after that it is erased. Deleting a trip you own that you have shared deletes it for everyone on it, so they lose access to it, and an undo brings back the trip but not them. On a trip someone shared with you, it only takes you off the trip; the trip stays for everyone else.
+
+The plugin's skills tell Claude to delete a trip only when you ask, and to name the trip first. None of the tools pay for anything, book anything, send email or messages, or publish anything. None of them invite anyone or share a trip: invite links are made only in the Plotto iPhone app. The only change to who can see a trip that a tool can make is the delete described above. When a trip changes, the server sends a silent notification to the iPhones of everyone on that trip so the app can refresh; it shows nothing on screen.
+
 ## Data
 
 The plugin connects Claude to Plotto's server at `https://api.getplotto.app/mcp`. It sends that server the trips you plan: their title, dates, places with coordinates, stays, travel legs, booking statuses and references, notes and any custom screens. Plotto stores them in your Plotto account so you can see them in the app, and keeps earlier versions of each trip (the last 50, and a deleted trip's for 30 days) so a change can be undone.

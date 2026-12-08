@@ -1,8 +1,8 @@
 {
   "name": "plotto",
   "displayName": "Plotto",
-  "version": "0.4.5",
-  "description": "Plan trips with Claude and keep them in Plotto: day-by-day plans with stays, places, travel legs and what to book ahead, saved to your Plotto account and shown in the Plotto iPhone app.",
+  "version": "0.4.6",
+  "description": "Plan trips with Claude and keep them in Plotto, shown in the Plotto iPhone app. Its tools read, create, change, undo and delete your trips; they never pay, send messages or publish.",
   "author": {
     "name": "Plotto",
     "url": "https://getplotto.app"
