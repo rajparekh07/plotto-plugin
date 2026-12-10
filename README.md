@@ -38,7 +38,7 @@ The plugin's skills tell Claude to delete a trip only when you ask, and to name 
 
 ## Data
 
-The plugin connects Claude to Plotto's server at `https://api.getplotto.app/mcp`. It sends that server the trips you plan: their title, dates, places with coordinates, stays, travel legs, booking statuses and references, notes and any custom screens. Plotto stores them in your Plotto account so you can see them in the app, and keeps earlier versions of each trip (the last 50, and a deleted trip's for 30 days) so a change can be undone.
+The plugin connects Claude to Plotto's server at `https://api.getplotto.app/mcp`. It sends that server the trips you plan: their title, dates, places with coordinates, the categories places are sorted into (a name and an emoji each), stays, travel legs, booking statuses and references, notes and any custom screens. Plotto stores them in your Plotto account so you can see them in the app, and keeps earlier versions of each trip (the last 50, and a deleted trip's for 30 days) so a change can be undone.
 
 The server keeps a log line for each request: which tool was called, whether it worked, how long it took, the answer's size and your Plotto user id, never trip content or your IP address. Log files are deleted after 180 days. Each account and each sign-in address has a request limit, held in memory only.
 
