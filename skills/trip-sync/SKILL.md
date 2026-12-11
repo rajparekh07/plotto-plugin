@@ -1,6 +1,6 @@
 ---
 name: trip-sync
-description: Rules for reading and saving Plotto trips so the assistant and the Plotto iPhone app never overwrite each other. Use whenever you call any plotto_ tool. Covers the tools that change a trip (plotto_update_trip), restore an earlier version (plotto_undo) and delete a trip (plotto_delete_trip); deleting a trip the user owns and has shared also removes everyone else's access to it.
+description: Rules for reading and saving Plotto trips so the assistant and the Plotto iPhone app never overwrite each other. Use whenever you call any plotto_ tool. Covers the tools that change a trip (plotto_update_trip), restore an earlier version (plotto_undo) and delete a trip (plotto_delete_trip); deleting a trip the user owns and has shared also removes everyone else's access to it. Also covers exporting a Plotto trip to a calendar or saving its places to a Google Maps list (plotto_export).
 ---
 
 # Trip sync
@@ -32,6 +32,7 @@ The trip lives on the Plotto server. Two writers edit it: you (through the plott
   - A trip with no `country` yet, or one the user replans to another country, gets it with `update_trip`: the ISO 3166-1 alpha-2 code of the main destination in capitals (`GB`, `IN`).
 - The changes apply in order, all or nothing, and the reply gives the new `version` and a one-line summary ("changed 1 item, added 1 item"). Use that version for your next write. Changes that leave the trip as it was write nothing: `saved` and `changed` are `false`, the version stays the same and the summary says no change, so don't tell the user anything was saved.
 - Read before you write: build your changes from the latest trip you read, not from an older draft in the conversation.
+- `google_place` on an item or stay is filled by Plotto when the user asks for Google Maps links: leave it as you read it. Never set, change or copy it; a set that names it is refused, and a place whose name, address or coordinates change is looked up again on its own.
 - Keep each existing item's `status`, `ref` and `notes` unless the user asked you to change them. Never move an item from `booked`, `confirmed`, `done` or `skipped` back to `planned` or `needs_booking` on your own; the user may have set it in the app without a reference. The one exception is a cancellation (a cancellation mail, or the user says it was cancelled): confirm it with the user, then set it back to `needs_booking` (or remove it) and clear its `ref` and `ticket.ref`, as booking-discovery says.
 - The order of a day's items may be the user's: the app lets them drag a day into the order they'll do it (it saves as `move_item` changes, an `app` entry in `plotto_get_history`). Keep a day's order unless they ask for a new one, and never reorder a day as a side effect of another change (add a new item with `after` where it belongs, not by moving the rest). Before an optimization or a replan changes the order, show the new order and say it replaces theirs.
 - Write after every change the user accepts, not only at the end. Small updates are cheap.
@@ -56,9 +57,20 @@ The app renders only stored data. Never say "it's in Plotto" unless the save suc
 
 `plotto_optimize_day` only proposes: it returns the new order, the minutes saved, the `version` it is based on and the `changes` that would apply it. Show the user the new order. Once they agree, send those `changes` to `plotto_update_trip` with that `version` as `expected_version`. The changes keep any transport mode already chosen for a hop. On a `version_conflict`, ask for a new proposal.
 
-## Calendar export
+## Exports
+
+### Calendar
 
 When the user wants the trip in their calendar, call `plotto_export`. It returns the trip as calendar text (`content`, with a suggested `filename`); give it to the user as an `.ics` file to open or import. It changes nothing in the trip.
+
+### Google Maps
+
+When the user asks to save or put the trip's places in Google Maps (a Google Maps list), call `plotto_export` with `format: "google_maps"`. Add `day` (`YYYY-MM-DD`) for one day's places, or `category` (one of the trip's category ids) for one kind of place; stays are left out of a category.
+
+- The answer has `parts`, in order, each with a `url` of at most 20 places, its `first_day` and `last_day`, and its `places`; and `list_name`, the name to give the list. Give the user the numbered links in order ("Part 1 of 2, 12–15 Dec"), exactly as returned, and say: open each link, tap Select all, then Save, into the same list each time (suggest `list_name` for a new one).
+- `skipped` lists places left out, each with a `reason`: `no_location` (no coordinates: offer to look the place up and add its address and `lat`/`lng`), `not_found` (Google has no such place), `lookup_failed` or `try_later` (ask again later). Mention them briefly; don't present them as an error.
+- `available: false` means Plotto can't reach Google Maps right now: there are no links. Say so, and that the Plotto app can export the places as a KML, GPX or CSV file from trip details, All places.
+- To find each place, Plotto sends its name, address and an area around its coordinates to Google's Places API, and keeps the place IDs it found in the trip (`google_place` on items and stays, a new version in the history). Never build or edit these links yourself.
 
 ## Deleting
 

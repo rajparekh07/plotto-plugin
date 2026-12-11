@@ -14,12 +14,12 @@ Plan trips with Claude and keep them in Plotto. Claude turns a trip idea into a 
 
 1. Add the plugin, then connect the Plotto connector from the plugin's Connectors tab and sign in to Plotto. Plotto is in a private beta, so new accounts made with a passkey need an invite code; Sign in with Apple needs none.
 2. Ask Claude to plan a trip, for example: "Plan 3 days in Rome in Plotto, staying near Termini."
-3. Ask for changes in the same way ("swap day 2 and day 3", "what do I still need to book?", "put this trip in my calendar"). Changes you make in the app, such as ticking an item as booked, are kept when Claude edits the trip. If a change goes wrong, ask Claude to undo it.
+3. Ask for changes in the same way ("swap day 2 and day 3", "what do I still need to book?", "put this trip in my calendar", "save these places to Google Maps"). Changes you make in the app, such as ticking an item as booked, are kept when Claude edits the trip. If a change goes wrong, ask Claude to undo it.
 
 The plugin has five skills:
 
 - **plotto-planner** plans a trip and saves it, and designs custom screens.
-- **trip-sync** has the rules for reading and saving trips safely, exporting a calendar file and deleting a trip.
+- **trip-sync** has the rules for reading and saving trips safely, exporting a calendar file or Google Maps links, and deleting a trip.
 - **advance-booking-check** marks the sights that need a ticket booked ahead, and by when.
 - **transport-selector** chooses how to get between cities and between stops in a day.
 - **booking-discovery** finds bookings you already made in your own mailbox, only when you ask or agree.
@@ -28,7 +28,8 @@ The plugin has five skills:
 
 The Plotto server has ten tools. They work only on your own Plotto trips and on trips someone shared with you.
 
-- **Read only, change nothing:** `plotto_list_trips`, `plotto_get_trip`, `plotto_get_history` (a trip's earlier versions), `plotto_optimize_day` (proposes a shorter order for one day's stops without saving it), `plotto_export` (gives a trip as a calendar file for you to import yourself) and `plotto_get_ui_schema` (the layout format for custom screens).
+- **Read only, change nothing:** `plotto_list_trips`, `plotto_get_trip`, `plotto_get_history` (a trip's earlier versions), `plotto_optimize_day` (proposes a shorter order for one day's stops without saving it) and `plotto_get_ui_schema` (the layout format for custom screens).
+- **Export:** `plotto_export` gives a trip as a calendar file for you to import yourself, or as links that save its places to a list in Google Maps, which you open and save yourself. For the Google Maps links it looks each place up with Google (see Data) and keeps the place IDs it found in the trip, as a new version in its history; nothing else in the trip changes.
 - **Create:** `plotto_create_trip` makes a new trip in your account.
 - **Change:** `plotto_update_trip` changes a trip: its title, dates, days, places, stays, travel legs, booking statuses, notes and custom screens. On a shared trip, everyone on it sees the change.
 - **Undo:** `plotto_undo` puts a trip back to an earlier version, or brings back a trip deleted in the last 30 days.
@@ -43,6 +44,8 @@ The plugin connects Claude to Plotto's server at `https://api.getplotto.app/mcp`
 The server keeps a log line for each request: which tool was called, whether it worked, how long it took, the answer's size and your Plotto user id, never trip content or your IP address. Log files are deleted after 180 days. Each account and each sign-in address has a request limit, held in memory only.
 
 You sign in to Plotto with Sign in with Apple or a passkey. Your account keeps your Apple account id and the email Apple shares (which can be a private relay address), or your passkey's public key and the name or email you gave it.
+
+When you ask for Google Maps links (in Claude, or Save to Google Maps in the app), Plotto's server sends each place's name, address and an area of about 1 km around its coordinates to Google's Places API to find its Google place ID, asking Google for nothing but that ID. It sends nothing about you or the rest of the trip, only does this when you ask, and keeps the IDs it found in the trip so the next time only new or changed places are looked up. The links themselves open in Google Maps, where saving the places to a list is between you and Google.
 
 When a trip changes, the server sends your iPhone a silent notification through Apple's push service. It carries only the trip's id and version number. A custom screen can show a picture from a web address Claude has seen, such as a museum's page; the app loads it directly from that site, without cookies, so that site sees an ordinary image request from your phone.
 
