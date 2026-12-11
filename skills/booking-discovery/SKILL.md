@@ -15,11 +15,11 @@ Plotto never reads mail itself. You search the user's mailbox with the mail conn
 
 ## How to search
 
-Bookings are often made many months ahead, so search mail sent from about 12 months before the trip start up to the trip end. Run several narrow searches rather than one broad one, in the search syntax of the connector you have (the examples are Gmail's; Outlook uses `received>=YYYY-MM-DD`):
+Bookings are often made many months ahead, so search mail sent from about 12 months before the trip start up to the trip end. Run several narrow searches rather than one broad one, in the search syntax of the connector you have (the examples are Gmail's; in Outlook, filter by the date the mail was received instead):
 
-- Each city with the trip's dates or month: `"Rome" "October 2026"`, `"Rome" after:YYYY/MM/DD`.
+- Each city with the trip's dates or month: `"Rome" "October 2026"`, or the city with Gmail's `after` filter set to the search start date.
 - Booking words: `booking confirmation`, `reservation`, `e-ticket`, `itinerary`, `boarding pass`, `your stay`, `order confirmation`.
-- Known platforms: airlines, rail operators, Booking.com, Airbnb, Hotels.com, GetYourGuide, Tiqets, official museum sites, Trainline, Omio, FlixBus.
+- Known platforms: airlines, rail operators, hotel booking platforms, Airbnb, GetYourGuide, Tiqets, official museum sites, Trainline, Omio, FlixBus.
 
 Open each candidate and read it. A subject line is not enough: confirm the date, the place, and that it is a confirmation (not a marketing mail, a quote, an abandoned cart, or a cancellation).
 
@@ -35,7 +35,7 @@ For each confirmed booking, map it to the trip and save only:
 
 Never store mail bodies, and never copy mail text into `notes`. No prices you were not asked to keep, payment details, passenger ID numbers, or other travellers' names or details.
 
-Cancellations are the one exception to never downgrading: if a later mail cancels a booking, tell the user and, once they confirm, set the item back to `needs_booking` (or remove it), and clear its `ref` and `ticket.ref`.
+Cancellations are the one exception to never downgrading: if a later mail cancels a booking, tell the user and, once they confirm, set the item back to `needs_booking` (or remove it), and clear its `ref` and the `ref` inside its `ticket`.
 
 ## Report back
 

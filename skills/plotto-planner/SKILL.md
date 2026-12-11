@@ -29,7 +29,7 @@ Every Plotto trip has a slug, a readable name Plotto makes from its title and da
 ## Drafting the trip
 
 - Set `trip_id` (a short lowercase id such as `rome-naples-oct-2026`, letters, digits and dashes only) and `title`. Before using a new `trip_id`, check `plotto_list_trips` so you don't reuse an existing trip's id. Plotto also refuses a `trip_id` that is already one of the user's slugs, including earlier slugs and a recently deleted trip's, which the list doesn't show: when `plotto_create_trip` refuses the `trip_id` that way, pick another one (or, if the refusal names a trip the user meant, change that trip instead). Don't set a slug: Plotto makes it from the title and dates and returns it with each save.
-- One `day` per calendar date, in the destination's local time. Set `timezone` on the trip (IANA name, e.g. `Europe/Rome`); on a day spent in another zone, set that day's own `timezone`.
+- One `day` per calendar date, in the destination's local time. Set `timezone` on the trip (IANA name, for example `Europe/Rome`); on a day spent in another zone, set that day's own `timezone`.
 - Always set `country` on the trip from what the user asked for: the ISO 3166-1 alpha-2 code of the main destination in capitals (`GB` for London, `IN` for Mumbai, `IT` for Rome). For a trip through several countries, the one the trip is about (where most nights are). The app shows its flag on the trip; a code it doesn't know is refused.
 - `base` on each day is the stay for that night. Repeat the same stay, with the same `id` (`stay-rome`), on each of its nights.
 - 3 to 5 items per day for a normal pace. Leave gaps for meals and walking.
@@ -40,15 +40,15 @@ Every Plotto trip has a slug, a readable name Plotto makes from its title and da
 - Times are local `HH:MM`. Only set `start` when there is a reason (opening time, booking slot, ticket time). Set `pinned: true` on items whose time cannot move.
 - An item whose times are in another zone than its day's (the cab to the airport at home before the flight out, a stop on the far side of a border) gets `tz`, its IANA zone (`"tz": "Europe/Tallinn"`), with `start` and `end` in that zone's local time. Without it the app reads the times in the day's zone and puts the stop at the wrong time, out of order with the flight. Don't explain the zone in `notes` instead.
 - Status: new items start as `planned`, except what the user or discovery shows is booked (`booked`, with its `ref`) and what must be booked ahead (`needs_booking`). Don't use `confirmed` or `walk_in`; the app shows nothing for `planned`, so it is the right default for everything else. Items that already exist keep their status (see `trip-sync`). Run `advance-booking-check` on the activities, and `transport-selector` on the legs, the hops and every transfer (each gets a step-by-step `route`).
-- `source.kind` is `assistant` for anything you proposed, `user` for what the user told you, `email` for what discovery found.
+- The `kind` in each item's `source` is `assistant` for anything you proposed, `user` for what the user told you, `email` for what discovery found.
 
 ## Custom screens (optional)
 
 The app's default screens (the day on a full-screen map with its timeline in a panel, item details) suit most trips. Design a layout only when a screen gains something the default can't show: a checklist (a supermarket stop's shopping list, a packing list), a day built around one main sight, a trip overview of what is still to book, or a look the user asks for.
 
-1. Call `plotto_get_ui_schema` before you write a layout, once per conversation. It returns the live format: blocks, actions, tokens, limits and examples. Don't write `ui` from memory.
+1. Call `plotto_get_ui_schema` before you write a layout, once per conversation. It returns the live format: blocks, actions, named colours and styles, limits and examples. Don't write `ui` from memory.
 2. Put the layout in the trip's `ui` field: `version` plus any of `trip` (overview), `days["YYYY-MM-DD"]`, `items["<item, leg or stay id>"]`. Screens you leave out keep the default.
-3. Show trip data with the blocks that read it live by id (`entry`, `status`, `timeline`, `map` with `day` or pin `ref`, `booking_summary`); don't copy names, times or statuses into `text`. Nothing in a layout may be invented: no prices, opening hours, image URLs or links that aren't in the trip or from the user. `open_url` only opens a `ticket.url` or `source.url` already in the trip.
+3. Show trip data with the blocks that read it live by id (`entry`, `status`, `timeline`, `map` with `day` or pin `ref`, `booking_summary`); don't copy names, times or statuses into `text`. Nothing in a layout may be invented: no prices, opening hours, image URLs or links that aren't in the trip or from the user. `open_url` only opens a `url` already in the trip, in an item's `ticket` or `source`.
 4. Give every checklist and checklist item a stable `id`; new items start `"checked": false`.
 5. Put it in the trip's `ui` when you create the trip, or send it to an existing trip with a `set_ui` change in `plotto_update_trip`; `trip-sync` covers keeping the user's ticks and fixing rejected layouts.
 

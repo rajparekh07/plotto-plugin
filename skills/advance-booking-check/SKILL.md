@@ -12,11 +12,11 @@ The point is that nobody arrives at a sold-out door. For each activity, set `tic
 1. **Is a ticket or reservation needed?**
    - No: leave the status `planned` and set `ticket: { "required": false }`. Free entry, or tickets bought at the door without a realistic risk of selling out on that date.
    - Yes: set `ticket: { "required": true, ... }`. Timed entry, frequent sell-outs, mandatory reservation, or the user wants a guaranteed slot.
-2. **Book-by date (`ticket.book_by`).** The latest date that still leaves a realistic choice of slots. Base it on what the official site says or what you can verify by searching; when you cannot verify, add "book as soon as you can" to the end of `notes`, keeping what is already there, and leave `book_by` empty rather than inventing a lead time.
-3. **Platform (`ticket.platform`, `ticket.url`).** Prefer the official seller. Name resellers only when the official site sends people there, and warn about marked-up resellers.
-4. **Status.** `needs_booking` when a ticket is required and the item is still `planned` (or an old `walk_in`). `booked` only when there is a reference (`ref`, and `ticket.ref` for the ticket). Leave items that are already `booked`, `confirmed`, `done` or `skipped` as they are.
+2. **Book-by date (`book_by` in `ticket`).** The latest date that still leaves a realistic choice of slots. Base it on what the official site says or what you can verify by searching; when you cannot verify, add "book as soon as you can" to the end of `notes`, keeping what is already there, and leave `book_by` empty rather than inventing a lead time.
+3. **Platform (`platform` and `url` in `ticket`).** Prefer the official seller. Name resellers only when the official site sends people there, and warn about marked-up resellers.
+4. **Status.** `needs_booking` when a ticket is required and the item is still `planned` (or an old `walk_in`). `booked` only when there is a reference (`ref`, and the same `ref` inside `ticket` for the ticket). Leave items that are already `booked`, `confirmed`, `done` or `skipped` as they are.
 
-Look things up rather than relying on memory: opening days, seasonal closures and booking rules change. Say where you checked in one short phrase added to the end of `notes` (e.g. "official site, checked 6 Dec"); never replace a note the user wrote.
+Look things up rather than relying on memory: opening days, seasonal closures and booking rules change. Say where you checked in one short phrase added to the end of `notes` (for example "official site, checked 6 Dec"); never replace a note the user wrote.
 
 ## Output to the user
 
