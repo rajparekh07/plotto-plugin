@@ -26,7 +26,7 @@ For every item with coordinates, set `transport_from_prev` (for the first item o
 - Otherwise the local metro, tram or bus: `transit`.
 - `drive` only if they have a car; `taxi` for late nights or luggage days.
 
-`plotto_optimize_day` returns rough straight-line estimates. Treat them as a floor; adjust when you know better and say so. Its proposed changes keep a mode you already set on a hop and only refresh its minutes.
+`plotto_optimize_day` returns rough straight-line estimates. Treat them as a floor; adjust when you know better and say so. Its proposed changes keep a mode you already set on a hop and only refresh its minutes. A replan (`from` and `start_at`) plans the hops from the stop the traveller is at, and leaves the hops of done and skipped stops, and of that stop itself, as they are.
 
 ## Transfers, step by step (`route`)
 

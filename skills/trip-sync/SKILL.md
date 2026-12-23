@@ -57,6 +57,10 @@ The app renders only stored data. Never say "it's in Plotto" unless the save suc
 
 `plotto_optimize_day` only proposes: it returns the new order, the minutes saved, the `version` it is based on and the `changes` that would apply it. Show the user the new order. Once they agree, send those `changes` to `plotto_update_trip` with that `version` as `expected_version`. The changes keep any transport mode already chosen for a hop. On a `version_conflict`, ask for a new proposal.
 
+### Replanning a day in progress
+
+When a day is already under way and running late, or the traveller asks what to do with the rest of it, call `plotto_optimize_day` with `from` (the id of the stop they are at) and `start_at` (the time now, `HH:MM`, on the day's clock: its `timezone`, else the trip's, the same clock as the stops' `start`). It plans the rest of the day from that stop, which stays first with its own times (a done or skipped one stays in its slot), and leaves done and skipped stops out and untouched (`untouched`); without `from` it plans from the last done stop. Fixed stops keep their times: `pinned`, or `booked` (or `confirmed`) with a `start`, and legs, which it never changes. Other timed stops it reaches after their start move later, with their new `start` and `end` in `retimed` and in the `changes`; a stop with its own `tz` keeps its zone. A stop without both a `start` and an `end` counts as 30 minutes, as in the app. It never drops a stop: `late` lists each one it reaches too late, once (`closed`: at or after its `closes`; `started`: after a fixed stop's start; `past_midnight`: reached at or after 24:00), with `must_see` when the traveller marked it. Never change a done or skipped stop yourself either. If the day can't fit, drop stops without `must_see` first, and move a dropped stop to another day with `move_item` (with `date`) rather than removing it. Show the new day and what moves before you save, as for any reorder.
+
 ## Exports
 
 ### Calendar
